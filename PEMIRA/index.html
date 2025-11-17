@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voting Counter</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="modalConfirm" class="modal-confirm" style="display:none;">
+    <div class="modal-content">
+      <div id="modalMessage"></div>
+      <div class="modal-actions">
+        <button id="modalYes">Ya</button>
+        <button id="modalNo">Tidak</button>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="panel">
+      <h2>Vote Counter</h2>
+      <div class="inputs">
+        <label>Total Mahasiswa:
+          <input type="number" id="totalVotesInput" value="100" />
+        </label>
+        <label>Total Suara Sah:
+          <input type="number" id="castVotesInput" value="80" />
+        </label>
+        <p class="abstain">Abstain/Tak Sah: <span id="abstainCount">20</span></p>
+      </div>
+      <div id="candidates"></div>
+      <div class="add-candidate">
+        <button onclick="addCandidate()">+ Add Candidate</button>
+        <button onclick="exportXLSX()">Export to XLSX</button>
+        <button onclick="resetData()">Reset Data</button>
+      </div>
+    </div>
+
+    <div class="chart-section">
+      <div class="chart-buttons">
+        <button id="pieBtn" class="active" onclick="changeChartType('pie')">Pie</button>
+        <button id="barBtn" onclick="changeChartType('bar')">Bar</button>
+        <button id="doughnutBtn" onclick="changeChartType('doughnut')">Doughnut</button>
+      </div>
+      <canvas id="chart"></canvas>
+    </div>
+  </div>
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
